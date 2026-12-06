@@ -5,47 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Perusahaan</title>
 <style>
-:root{--bg:#f4f4f4;--card:#fff;--ink:#3a3d44;--line:#d4d6da;--shadow:rgba(0,0,0,.1);--accent:#3a3d44;
+:root{--bg:#f8f9fc;--card:#ffffff;--ink:#1e1b3a;--line:#e4e6ef;--shadow:rgba(30,27,58,.10);--accent:#7c3aed;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--card:#222428;--ink:#e6e7ea;--line:#3a3d44;--shadow:rgba(0,0,0,.5);--accent:#e6e7ea}}
-:root[data-theme="dark"]{--bg:#17181b;--card:#222428;--ink:#e6e7ea;--line:#3a3d44;--shadow:rgba(0,0,0,.5);--accent:#e6e7ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#1a1d27;--ink:#eceaff;--line:#2a2e3b;--shadow:rgba(0,0,0,.5);--accent:#a78bfa}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Segoe UI",Arial,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 48px}
-header{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:8px;padding:14px 20px;box-shadow:0 2px 8px var(--shadow)}
-header svg{width:44px;height:44px;flex:none}
-header h1{margin:0;font-size:2.2rem;font-weight:400}
+
+header{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 20px;box-shadow:0 6px 20px var(--shadow)}
+header svg{width:46px;height:46px;flex:none}
+header h1{margin:0;font-size:2.2rem;font-weight:700;background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:48px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:inherit;font-size:1.25rem;cursor:pointer;padding:20px 8px;text-decoration:none;transition:box-shadow .15s,border-color .15s}
-.tile:hover{box-shadow:0 4px 14px var(--shadow);border-color:var(--accent)}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;font:inherit;font-size:1.1rem;font-weight:500;cursor:pointer;padding:20px 8px;text-decoration:none;box-shadow:0 4px 16px var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+.tile:hover{transform:translateY(-6px);box-shadow:0 14px 30px var(--shadow);border-color:hsl(var(--h) 80% 60%)}
 .tile:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.tile svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.page{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:32px}
-.page h2{margin:0 0 12px;font-size:1.8rem;font-weight:400;display:flex;align-items:center;gap:14px}
-.page h2 svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile svg{width:64px;height:64px;padding:15px;border-radius:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(135deg,hsl(var(--h) 90% 62%),hsl(calc(var(--h) + 45) 90% 52%));box-shadow:0 8px 18px hsl(var(--h) 90% 55% / .35)}
+
+.page{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px}
+.page h2{margin:0 0 12px;font-size:1.8rem;font-weight:600;display:flex;align-items:center;gap:14px}
+.page h2 svg{width:44px;height:44px;padding:10px;border-radius:14px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(135deg,#6366f1,#ec4899)}
 .page p{max-width:60ch;line-height:1.6}
-.back{margin-top:12px;background:none;border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:4px;font:inherit;cursor:pointer}
+.back{margin-top:12px;background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border:0;padding:10px 18px;border-radius:12px;font:inherit;font-weight:500;cursor:pointer}
 [hidden]{display:none!important}
+
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}}
-@media(max-width:420px){header h1{font-size:1.6rem}.tile{min-height:120px;font-size:1.05rem}.tile svg{width:44px;height:44px}}
+@media(max-width:420px){header h1{font-size:1.6rem}.tile{min-height:120px;font-size:1.05rem}.tile svg{width:52px;height:52px;padding:12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
-<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="42" height="42" rx="11"/><path d="M24 12l12 12-12 12-12-12z"/><path d="M24 12v24"/></svg>
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6366f1"/>
+<stop offset="1" stop-color="#ec4899"/>
+</linearGradient>
+</defs>
+<rect width="48" height="48" rx="14" fill="url(#lg)"/>
+<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M24 11l11 6.5v13L24 37l-11-6.5v-13z"/>
+<path d="M13 17.5l11 6.5 11-6.5M24 24v13"/>
+</g>
+</svg>
 <h1>Perusahaan</h1>
 </header>
+
 <main id="home">
 <nav class="grid" id="grid" aria-label="Menu utama"></nav>
 </main>
+
 <section id="page" class="page" hidden>
 <h2 id="ptitle"></h2>
 <p>Ini halaman contoh untuk bagian ini. Ganti teks ini dengan isi halaman Anda.</p>
 <button class="back" id="back">Kembali ke beranda</button>
 </section>
+
 </div>
+
 <script>
 var M=[
 ["Beranda",'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'],
@@ -65,20 +85,33 @@ var M=[
 ["Hubungi Kami",'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'],
 ["Login",'<path d="M10 3l-4 2v16l4-2zM10 3h8v16h-8M14 12h.01"/>']
 ];
-var grid=document.getElementById("grid"),page=document.getElementById("page"),home=document.getElementById("home"),pt=document.getElementById("ptitle");
+var H=[250,330,20,160,200,280,45,350,10,180,220,140,300,30,262,340];
+var grid=document.getElementById("grid"),page=document.getElementById("page"),
+    home=document.getElementById("home"),pt=document.getElementById("ptitle");
+
 function slug(s){return s.toLowerCase().replace(/ /g,"-")}
-M.forEach(function(m){
-var a=document.createElement("a");a.className="tile";a.href="#"+slug(m[0]);
-a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+m[1]+'</svg><span>'+m[0]+'</span>';
-grid.appendChild(a)});
+
+M.forEach(function(m,i){
+  var a=document.createElement("a");
+  a.className="tile";
+  a.style.setProperty("--h",H[i]);
+  a.href="#"+slug(m[0]);
+  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+m[1]+'</svg><span>'+m[0]+'</span>';
+  grid.appendChild(a);
+});
+
 function route(){
-var h=location.hash.slice(1),m=M.filter(function(x){return slug(x[0])===h})[0];
-if(!m||h==="beranda"){page.hidden=true;home.hidden=false;return}
-home.hidden=true;page.hidden=false;
-pt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+m[1]+'</svg>'+m[0];
-document.title=m[0]+" - Perusahaan"}
+  var h=location.hash.slice(1),
+      m=M.filter(function(x){return slug(x[0])===h})[0];
+  if(!m||h==="beranda"){page.hidden=true;home.hidden=false;return}
+  home.hidden=true;page.hidden=false;
+  pt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+m[1]+'</svg>'+m[0];
+  document.title=m[0]+" - Perusahaan";
+}
+
 document.getElementById("back").onclick=function(){location.hash="beranda"};
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",route);
+route();
 </script>
 </body>
 </html>
